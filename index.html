@@ -192,7 +192,7 @@ const CATS=[
   ['zeytoon','زیتون','Оливки','Olives',10]]}];
 const ALL=CATS.flatMap(c=>c.items), NOPHOTO={};
 const bowl='<svg viewBox="0 0 64 64"><path d="M8 30h48c0 14-11 22-24 22S8 44 8 30z"/><path d="M22 52h20"/><path d="M24 22c-3-4 3-6 0-10M32 22c-3-4 3-6 0-10M40 22c-3-4 3-6 0-10"/></svg>';
-const ph=(k,sz)=>NOPHOTO[k]?`<div class="soon">${bowl}</div>`:`<img src="img/${k}_${sz}.jpg" alt="" loading="lazy">`;
+const ph=(k,sz)=>NOPHOTO[k]?`<div class="soon">${bowl}</div>`:`<img src="img/${k}_${sz}.jpg?v=3" alt="" loading="lazy">`;
 const card=(it,i)=>`<article class="card" data-i="${i}">
  <div class="ph">${ph(it[0],'s')}</div>${NOPHOTO[it[0]]?'':'<span class="zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>'}
  <div class="nm">${it[1]}</div><div class="ru">${it[2]}</div><div class="en">${it[3]}</div>
@@ -217,7 +217,7 @@ intro.onclick=()=>{if(intro.classList.contains('open'))return;intro.classList.ad
 
 const lb=document.getElementById('lb'),box=document.getElementById('box');let cur=0;
 const show=i=>{cur=(i+ALL.length)%ALL.length;const it=ALL[cur];
- box.innerHTML=`${NOPHOTO[it[0]]?`<div style="aspect-ratio:4/3;border-radius:16px;overflow:hidden">${ph(it[0])}</div>`:`<img src="img/${it[0]}_l.jpg" alt="">`}<div class="nm">${it[1]}</div><div class="ru">${it[2]}</div><div class="en">${it[3]}</div><div class="pr"><b>${it[4]}</b><span>сомони · سامانی</span></div>`;};
+ box.innerHTML=`${NOPHOTO[it[0]]?`<div style="aspect-ratio:4/3;border-radius:16px;overflow:hidden">${ph(it[0])}</div>`:`<img src="img/${it[0]}_l.jpg?v=3" alt="">`}<div class="nm">${it[1]}</div><div class="ru">${it[2]}</div><div class="en">${it[3]}</div><div class="pr"><b>${it[4]}</b><span>сомони · سامانی</span></div>`;};
 const open=i=>{show(i);lb.classList.add('on');lb.setAttribute('aria-hidden','false')};
 const close=()=>{lb.classList.remove('on');lb.setAttribute('aria-hidden','true')};
 document.getElementById('menu').onclick=e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)};
