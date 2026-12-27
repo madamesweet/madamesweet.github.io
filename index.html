@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madame Sweet menu</title>
+<meta name="description" content="Digital menu of Madame Sweet, an Iranian café in Dushanbe. Tap to open the curtains, browse Persian dishes with photos and prices in Persian, Russian and English, and tap any dish to see its photo large. Cream, gold and burgundy rococo style with soft background music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Vazirmatn:wght@400;600;800&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f0e1;--paper:#fffaf2;--ink:#3b2420;--soft:#7a5a4e;--gold:#c39a52;--gold2:#e9cf94;--wine:#8e2a3b;--rose:#c9687c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Playfair Display",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.fa{font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fffaf0 0,#f3e6cc 60%,#e8d3ad 100%);overflow:hidden;cursor:pointer}
+.cur{position:absolute;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#6e1626 0 18px,#8e2a3b 30px,#a33a4c 40px,#7a1b2c 56px);box-shadow:inset 0 -40px 60px rgba(0,0,0,.35);transition:transform 1.6s cubic-bezier(.7,0,.2,1);z-index:2}
+.cur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,var(--gold2) 6px 10px);border-top:3px solid #8a6a2e}
+.cur.l{left:0;transform-origin:top left;border-right:3px solid var(--gold)}
+.cur.r{right:0;transform-origin:top right;border-left:3px solid var(--gold)}
+.valance{position:absolute;top:0;left:0;right:0;height:70px;z-index:3;background:radial-gradient(ellipse 60px 46px at 60px 0,#8e2a3b 98%,transparent) 0 0/120px 70px repeat-x;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3));transition:transform 1.4s .2s ease}
+.valance::after{content:"";position:absolute;inset:0 0 auto;height:12px;background:var(--gold)}
+#intro.open .cur.l{transform:translateX(-102%) skewY(4deg)}
+#intro.open .cur.r{transform:translateX(102%) skewY(-4deg)}
+#intro.open .valance{transform:translateY(-100%)}
+#intro.open{background:transparent;pointer-events:none;transition:background .8s .9s}
+.stage{position:relative;z-index:4;text-align:center;padding:24px;transition:opacity .7s,transform .9s}
+#intro.open .stage{opacity:0;transform:scale(1.15)}
+.stage img{width:min(56vw,300px);margin:auto;filter:drop-shadow(0 0 24px rgba(233,207,148,.9));animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 40px rgba(233,207,148,1)) drop-shadow(0 0 8px #fff)}}
+.tap{margin-top:22px;display:inline-grid;gap:2px;padding:14px 28px;border-radius:999px;background:var(--wine);color:#fff4df;border:2px solid var(--gold);box-shadow:0 8px 24px rgba(110,22,38,.35);animation:pulse 2.2s infinite}
+.tap b{font-size:18px}.tap span{font-size:14px;opacity:.9}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.stage .cur-show{display:none}
+</style>
+<div id="intro" role="button" aria-label="Open menu">
+  <div class="valance"></div>
+  <div class="cur l"></div><div class="cur r"></div>
+  <div class="stage">
+    <img src="img/logo.png" alt="Madame Sweet">
+    <div class="tap"><b>Открыть меню · Open menu</b><span class="fa">برای دیدن منو لمس کنید</span></div>
+  </div>
+</div>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(247,240,225,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(195,154,82,.45)}
+.bar{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.bar img{height:54px;width:auto}
+.bar h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.5px;color:var(--wine);line-height:1.1}
+.bar h1 small{display:block;font:600 13px Vazirmatn,sans-serif;color:var(--soft)}
+#mus{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:var(--paper);display:grid;place-items:center}
+#mus svg{width:22px;height:22px;fill:var(--wine)}
+#mus.off{opacity:.55}#mus.off .w{display:none}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;max-width:1240px;margin:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 16px;border-radius:999px;border:1px solid rgba(195,154,82,.6);background:var(--paper);font-size:14px;white-space:nowrap}
+nav a.on{background:var(--wine);color:#fff4df;border-color:var(--wine)}
+nav a{display:flex;gap:8px;align-items:center}
+</style>
+<header>
+  <div class="bar">
+    <img src="img/logo.png" alt="">
+    <h1>Меню · Menu<small class="fa">منوی مادام سویت</small></h1>
+    <button id="mus" class="off" aria-label="Music"><svg viewBox="0 0 24 24"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.17 0 .34.02.5.05V5l12-2v12.5a2.5 2.5 0 1 1-2.5-2.5c.17 0 .34.02.5.05V6.3L9 7.6z"/><path class="w" d="M20.5 2.5l1.4 1.4M22 7h-2" stroke="#8e2a3b" stroke-width="1.6" fill="none"/></svg></button>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:8px 16px 40px}
+.hero{text-align:center;padding:34px 0 10px}
+.hero p{margin:6px 0 0;color:var(--soft);font-style:italic}
+.orn{display:block;width:min(320px,80%);height:28px;margin:10px auto}
+section{padding-top:18px}
+h2{text-align:center;margin:18px 0 4px;font-size:34px;line-height:1.05;color:var(--wine);font-weight:800}
+h2 .fa{display:block;font-family:"Noto Nastaliq Urdu",Vazirmatn,serif;font-size:26px;line-height:2;color:var(--gold);font-weight:700}
+h2 em{display:block;font-size:16px;font-weight:500;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,250px),1fr));gap:18px;margin-top:16px}
+.card{background:var(--paper);border:1px solid rgba(195,154,82,.55);border-radius:160px 160px 18px 18px;padding:10px 10px 14px;text-align:center;box-shadow:0 10px 26px rgba(90,55,30,.10);transition:transform .35s,box-shadow .35s;opacity:0;transform:translateY(26px);cursor:pointer;position:relative}
+.card.in{opacity:1;transform:none;transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{box-shadow:0 16px 34px rgba(90,55,30,.2)}
+.card:active{transform:scale(.97)}
+.ph{aspect-ratio:1;border-radius:150px 150px 12px 12px;overflow:hidden;outline:2px solid var(--gold2);outline-offset:3px;background:#fff}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.card:hover .ph img{transform:scale(1.06)}
+.nm{margin-top:12px;font:800 17px/1.4 Vazirmatn,sans-serif;direction:rtl}
+.ru{font-size:15px;font-weight:600;line-height:1.25;margin-top:2px}
+.en{font-size:13px;font-style:italic;color:var(--soft)}
+.pr{display:inline-flex;align-items:baseline;gap:5px;margin-top:10px;padding:5px 14px;border-radius:999px;background:var(--wine);color:#fff4df;border:1.5px solid var(--gold)}
+.pr b{font-size:19px}.pr span{font-size:12px}
+.soon{display:grid;place-items:center;height:100%;background:radial-gradient(circle,#fff6e6,#f1e0c0)}
+.soon svg{width:46%;fill:none;stroke:var(--gold);stroke-width:2.2}
+.zoom{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,250,242,.9);border:1px solid var(--gold);display:grid;place-items:center}
+.zoom svg{width:16px;height:16px;stroke:var(--wine);fill:none;stroke-width:2.4}
+</style>
+<main>
+ <div class="hero">
+    <svg class="orn" style="display:none" viewBox="0 0 320 28"><g fill="none" stroke="#c39a52" stroke-width="1.5"><path d="M10 14h110M200 14h110"/><path d="M120 14c10-12 25-12 30 0 5 12 20 12 30 0-10-12-25-12-30 0-5 12-20 12-30 0z"/></g><circle cx="160" cy="14" r="4" fill="#8e2a3b"/></svg>
+    <p>Иранская кухня с любовью · Persian home cooking</p>
+    <p class="fa" style="font-style:normal">آشپزی ایرانی، با عشق</p>
+  </div>
+  <div id="menu"></div>
+</main>
+
+<style>
+footer{background:var(--wine);color:#fff1db;text-align:center;padding:36px 16px 44px;border-top:4px solid var(--gold)}
+footer img{width:120px;margin:0 auto 12px;filter:drop-shadow(0 0 10px rgba(233,207,148,.6))}
+footer p{margin:6px auto;max-width:640px}
+footer a{color:var(--gold2)}
+footer .fa{font-size:15px}
+</style>
+<footer>
+  <img src="img/logo.png" alt="Madame Sweet">
+  <p>Кафе Madame Sweet: Дом печати, в переулке напротив здания «Ситора»</p>
+  <p class="fa">کافه مادام سویت: دوم‌پچات، کوچه‌ی روبه‌روی ساختمان ستاره</p>
+  <p>Madame Sweet café: Dom Pechati, in the lane opposite the Sitora building</p>
+  <div style="margin:18px auto 6px;max-width:560px;padding:12px 14px;border:1px solid rgba(233,207,148,.55);border-radius:14px">
+  <p class="fa">یکشنبه‌ها تعطیل هستیم؛ باقی روزهای هفته با کمال میل در خدمتتون هستیم 🌹</p>
+  <p>По воскресеньям мы не работаем, а в остальные дни будем рады вас видеть 🌹</p>
+  <p>Рӯзҳои якшанбе мо дам мегирем, дар дигар рӯзҳо бо камоли майл дар хизмати шумо ҳастем 🌹</p>
+  <p>We're closed on Sundays, and happy to welcome you every other day of the week 🌹</p>
+  </div>
+  <p style="margin-top:14px">☎ +992 990 071 973 · <a href="https://www.instagram.com/madame.sweet.tj/">Instagram: Madame.sweet.tj</a></p>
+  <p style="font-size:13px;opacity:.8">Цены в сомони · Prices in TJS · قیمت‌ها به سامانی</p>
+</footer>
+
+<style>
+#lb{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(40,18,16,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
+#lb.on{opacity:1;pointer-events:auto}
+.box{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--paper);border:2px solid var(--gold);border-radius:24px;padding:12px;text-align:center;transform:scale(.85) translateY(30px);transition:transform .45s cubic-bezier(.2,.9,.25,1.2)}
+#lb.on .box{transform:none}
+.box img{width:100%;max-height:62vh;object-fit:contain;border-radius:16px;background:#fff}
+.box .nm{font-size:22px}.box .ru{font-size:19px}.box .en{font-size:15px}
+.lbt{position:absolute;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--paper);display:grid;place-items:center;font-size:22px;color:var(--wine)}
+#x{top:14px;right:14px}#pv{left:10px;top:50%}#nx{right:10px;top:50%}
+</style>
+<div id="lb" aria-hidden="true">
+  <div class="box" id="box"></div>
+  <button class="lbt" id="x" aria-label="Close">✕</button>
+  <button class="lbt" id="pv" aria-label="Previous">‹</button>
+  <button class="lbt" id="nx" aria-label="Next">›</button>
+</div>
+
+<audio id="bgm" src="audio/piano.mp3" loop preload="auto"></audio>
+<audio id="harp" src="audio/harp.mp3" preload="auto"></audio>
+
+<script>
+{
+const CATS=[
+ {id:'main',ru:'Основные блюда',en:'Main dishes',fa:'غذاهای اصلی',items:[
+  ['zereshk','زرشک‌پلو با مرغ','Зерешк-пло с курицей','Barberry rice with chicken',70],
+  ['polo','پلو گوشت','Пло с мясом','Herb rice with meat',80],
+  ['mahiche','ماهیچه','Махиче — баранья голяшка','Braised lamb shank',120],
+  ['tahchin','ته‌چین مرغ','Тахчин с курицей','Saffron rice cake with chicken',70],
+  ['gheymeh','قیمه بادمجان با پلو زعفرانی','Гейме с баклажаном и шафрановым рисом','Gheymeh with eggplant and saffron rice',65],
+  ['ghormeh','قورمه‌سبزی','Горме-сабзи','Herb stew with meat',65],
+  ['tongue','خوراک زبان','Говяжий язык','Beef tongue plate',70],
+  ['shami','شامی کباب با پلو زعفرانی','Шами-кебаб с шафрановым рисом','Shami kabab with saffron rice',65]]},
+ {id:'plates',ru:'Закуски и блюда',en:'Light plates',fa:'خوراک‌ها',items:[
+  ['kashk','کشک بادمجان','Кашк-бадемджан','Eggplant with kashk',50],
+  ['dolmeh','بادمجان و دلمه شکم‌پر','Фаршированные баклажаны и долма','Stuffed eggplant and dolma',65],
+  ['macaroni','ماکارونی','Иранские макароны','Persian-style macaroni',50],
+  ['sosis','خوراک سوسیس با سیب‌زمینی','Сосиски с картофелем','Sausage with potatoes',40]]},
+ {id:'soups',ru:'Супы и аш',en:'Soups and ash',fa:'آش و سوپ',items:[
+  ['ash','آش رشته ایرانی','Аш-реште','Persian noodle and herb soup',50],
+  ['soup','سوپ جو','Ячменный суп','Barley soup',20],
+  ['adasi','عدسی','Адаси — чечевица','Lentil stew',20]]},
+ {id:'sides',ru:'Салаты и добавки',en:'Salads and sides',fa:'سالاد و مخلفات',items:[
+  ['shirazi','سالاد شیرازی','Салат ширази','Shirazi salad',15],
+  ['borani','بورانی اسفناج','Борани со шпинатом','Spinach and yogurt borani',15],
+  ['liteh','ترشی لیته','Торши-лите','Liteh pickle',15],
+  ['mast','ماست','Йогурт','Yogurt',10],
+  ['zeytoon','زیتون','Оливки','Olives',10]]}];
+const ALL=CATS.flatMap(c=>c.items), NOPHOTO={};
+const bowl='<svg viewBox="0 0 64 64"><path d="M8 30h48c0 14-11 22-24 22S8 44 8 30z"/><path d="M22 52h20"/><path d="M24 22c-3-4 3-6 0-10M32 22c-3-4 3-6 0-10M40 22c-3-4 3-6 0-10"/></svg>';
+const ph=(k,sz)=>NOPHOTO[k]?`<div class="soon">${bowl}</div>`:`<img src="img/${k}_${sz}.jpg" alt="" loading="lazy">`;
+const card=(it,i)=>`<article class="card" data-i="${i}">
+ <div class="ph">${ph(it[0],'s')}</div>${NOPHOTO[it[0]]?'':'<span class="zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>'}
+ <div class="nm">${it[1]}</div><div class="ru">${it[2]}</div><div class="en">${it[3]}</div>
+ <div class="pr"><b>${it[4]}</b><span>сомони · سامانی</span></div></article>`;
+const orn=document.querySelector('.orn').outerHTML;
+let n=0;
+document.getElementById('menu').innerHTML=CATS.map(c=>`<section id="${c.id}">${orn}<h2><span class="fa">${c.fa}</span>${c.ru}<em>${c.en}</em></h2><div class="grid">${c.items.map(it=>card(it,n++)).join('')}</div></section>`).join('');
+document.getElementById('tabs').innerHTML=CATS.map(c=>`<a href="#${c.id}" data-c="${c.id}">${c.ru}<span class="fa">${c.fa}</span></a>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%2)*90+'ms';io.observe(c)});
+const tabs=[...document.querySelectorAll('nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.dataset.c===e.target.id));const a=tabs.find(t=>t.dataset.c===e.target.id);a&&a.scrollIntoView({inline:'center',block:'nearest'})}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>so.observe(s));
+
+const bgm=document.getElementById('bgm'),harp=document.getElementById('harp'),mus=document.getElementById('mus');
+bgm.volume=.35;harp.volume=.6;
+const play=()=>{bgm.play().then(()=>mus.classList.remove('off')).catch(()=>{})};
+mus.onclick=()=>{if(bgm.paused)play();else{bgm.pause();mus.classList.add('off')}};
+const intro=document.getElementById('intro');
+intro.onclick=()=>{if(intro.classList.contains('open'))return;intro.classList.add('open');harp.play().catch(()=>{});setTimeout(play,500);setTimeout(()=>intro.remove(),2600)};
+
+const lb=document.getElementById('lb'),box=document.getElementById('box');let cur=0;
+const show=i=>{cur=(i+ALL.length)%ALL.length;const it=ALL[cur];
+ box.innerHTML=`${NOPHOTO[it[0]]?`<div style="aspect-ratio:4/3;border-radius:16px;overflow:hidden">${ph(it[0])}</div>`:`<img src="img/${it[0]}_l.jpg" alt="">`}<div class="nm">${it[1]}</div><div class="ru">${it[2]}</div><div class="en">${it[3]}</div><div class="pr"><b>${it[4]}</b><span>сомони · سامانی</span></div>`;};
+const open=i=>{show(i);lb.classList.add('on');lb.setAttribute('aria-hidden','false')};
+const close=()=>{lb.classList.remove('on');lb.setAttribute('aria-hidden','true')};
+document.getElementById('menu').onclick=e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)};
+document.getElementById('x').onclick=close;
+document.getElementById('pv').onclick=()=>show(cur-1);
+document.getElementById('nx').onclick=()=>show(cur+1);
+lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let sx=null;box.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+box.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));sx=null});
+}
+</script>
+</body>
+</html>
